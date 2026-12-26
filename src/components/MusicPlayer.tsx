@@ -10,57 +10,8 @@ export default function MusicPlayer() {
   const { t } = useLanguage();
   const [isPlaying, setIsPlaying] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [playbackError, setPlaybackError] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const nodesRef = useRef<{ stop: () => void } | null>(null);
-
-  const startSynthetic = () => {
-    try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!audioCtxRef.current) audioCtxRef.current = new AudioCtx();
-      if (audioCtxRef.current.state === "suspended") audioCtxRef.current.resume();
-      const ctx = audioCtxRef.current;
-      const master = ctx.createGain();
-      master.gain.value = 0.18;
-      master.connect(ctx.destination);
-
-      // gentle drone + bell-like plucks (shehnai/bansuri-inspired mood, simple)
-      const drone = ctx.createOscillator();
-      const droneGain = ctx.createGain();
-      drone.type = "sine";
-      drone.frequency.value = 196; // G3
-      droneGain.gain.value = 0.03;
-      drone.connect(droneGain); droneGain.connect(master);
-      drone.start();
-
-      const scale = [392, 440, 494, 587, 659, 587, 494, 440]; // G4 A4 B4 D5 E5...
-      let step = 0;
-      const interval = setInterval(() => {
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = step % 2 === 0 ? "triangle" : "sine";
-        osc.frequency.setValueAtTime(scale[step % scale.length], now);
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.exponentialRampToValueAtTime(0.12, now + 0.05);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
-        osc.connect(g); g.connect(master);
-        osc.start(now);
-        osc.stop(now + 1.7);
-        step++;
-      }, 900);
-
-      nodesRef.current = { stop: () => { clearInterval(interval); try { drone.stop(); } catch {} master.disconnect(); } };
-    } catch (e) {
-      console.warn("Audio not supported", e);
-    }
-  };
-
-  const stopSynthetic = () => {
-    nodesRef.current?.stop();
-    nodesRef.current = null;
-    if (audioCtxRef.current?.state === "running") audioCtxRef.current.suspend();
-  };
 
   useEffect(() => {
     setMounted(true);
@@ -69,23 +20,34 @@ export default function MusicPlayer() {
       audioRef.current.loop = true;
       audioRef.current.volume = 0.35;
     }
-    return () => { audioRef.current?.pause(); stopSynthetic(); };
+    return () => { audioRef.current?.pause(); };
   }, []);
 
   if (!mounted || !weddingConfig.music.enabled) return null;
 
-  const togglePlay = () => {
+  const togglePlay = async () => {
     if (isPlaying) {
       audioRef.current?.pause();
-      stopSynthetic();
       setIsPlaying(false);
-    } else {
-      if (audioRef.current) {
-        audioRef.current.play().then(() => setIsPlaying(true)).catch(() => { startSynthetic(); setIsPlaying(true); });
-      } else {
-        startSynthetic();
-        setIsPlaying(true);
-      }
+      setPlaybackError(false);
+      return;
+    }
+
+    const audio = audioRef.current;
+    if (!audio) {
+      console.error("Wedding music is enabled, but no audio source is configured.");
+      setPlaybackError(true);
+      return;
+    }
+
+    setPlaybackError(false);
+    try {
+      await audio.play();
+      setIsPlaying(true);
+    } catch (error) {
+      console.error("Unable to play the configured wedding song.", error);
+      setIsPlaying(false);
+      setPlaybackError(true);
     }
   };
 
@@ -113,8 +75,8 @@ export default function MusicPlayer() {
           ) : <Music size={15} className="text-[#F3DFAF]" />}
         </div>
         <div className="hidden sm:block text-left pr-1">
-          <p className="font-sans text-[#F3DFAF] text-[10px] font-semibold leading-tight tracking-[0.18em] uppercase">{isPlaying ? t.music.playingTitle : t.music.pausedTitle}</p>
-          <p className="font-serif italic text-white/65 text-[11px] leading-none mt-1">{isPlaying ? t.music.playingSubtitle : t.music.pausedSubtitle}</p>
+          <p className="font-sans text-[#F3DFAF] text-[10px] font-semibold leading-tight tracking-[0.18em] uppercase">{isPlaying ? weddingConfig.music.title : t.music.pausedTitle}</p>
+          <p aria-live="polite" className="font-serif italic text-white/65 text-[11px] leading-none mt-1">{playbackError ? t.music.playbackError : isPlaying ? weddingConfig.music.artist : t.music.pausedSubtitle}</p>
         </div>
         <div className="text-[#F3DFAF]/80 pl-1 border-l border-white/10">
           {isPlaying ? <Volume2 size={15} /> : <VolumeX size={15} />}

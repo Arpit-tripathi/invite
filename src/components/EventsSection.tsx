@@ -143,7 +143,6 @@ function EventCard({ event, index }: { event: (typeof weddingConfig.events)[numb
             <div className="w-14 h-14 rounded-full flex items-center justify-center text-2xl" style={{ background: theme.badgeBg, border: `1px solid ${theme.border}` }}>
               {event.emoji}
             </div>
-            <span className="font-display text-4xl select-none" style={{ color: theme.accent, opacity: 0.18 }}>{String(index + 1).padStart(2, "0")}</span>
           </div>
 
           <h3 className="font-hindi-serif text-2xl sm:text-[1.7rem] font-semibold mb-2" style={{ color: theme.text }}>{eventText.name}</h3>

@@ -125,9 +125,9 @@ phone: "+91 141 238 5700",
   // ── Music ────────────────────────────────────────────────────
   music: {
     enabled: true,
-    src: "/music/background.mp3",
-    title: "Tum Hi Ho",
-    artist: "Arijit Singh",
+    src: "/music/saathiya.mp3",
+    title: "Saathiya",
+    artist: "A. R. Rahman",
   },
 
   // ── Gallery / Photography ────────────────────────────────────

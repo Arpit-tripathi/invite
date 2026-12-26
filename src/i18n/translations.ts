@@ -84,7 +84,7 @@ export interface TranslationContent {
   countdown: { eyebrow: string; heading: string; subtextPrefix: string; days: string; hours: string; minutes: string; seconds: string; marriedHeadline: string; marriedMessage: string };
   rsvp: { eyebrow: string; heading: string; subtitlePrefix: string; subtitleSuffix: string; thankYouTitle: string; thankYouMessage: string; withLove: string; nameLabel: string; namePlaceholder: string; nameRequired: string; nameMinLength: string; phoneLabel: string; phonePlaceholder: string; phoneRequired: string; phoneMinLength: string; attendingLabel: string; attendingYes: string; attendingNo: string; guestsLabel: string; guestsError: string; messageLabel: string; messagePlaceholder: string; sending: string; submitButton: string; contactEyebrow: string; contactHeading: string; groomSideLabel: string; brideSideLabel: string; whatsappGroom: string; whatsappBride: string; whatsappPrefill: (groom: string, bride: string) => string; quote: string; quoteAuthor: string };
   closing: { quote: string; withLove: string; saveTheDate: string; craftedWith: string; forLabel: string };
-  music: { playLabel: string; pauseLabel: string; playingTitle: string; pausedTitle: string; playingSubtitle: string; pausedSubtitle: string };
+  music: { playLabel: string; pauseLabel: string; pausedTitle: string; pausedSubtitle: string; playbackError: string };
 }
 
 export const translations: Record<Language, TranslationContent> = {
@@ -273,7 +273,7 @@ export const translations: Record<Language, TranslationContent> = {
       craftedWith: "प्रेम से बनाया गया",
       forLabel: "के लिए",
     },
-    music: { playLabel: "संगीत चलाएँ", pauseLabel: "संगीत रोकें", playingTitle: "शहनाई की मधुर धुन", pausedTitle: "विवाह संगीत", playingSubtitle: "मंगल ध्वनि", pausedSubtitle: "चलाने के लिए दबाएँ" },
+    music: { playLabel: "संगीत चलाएँ", pauseLabel: "संगीत रोकें", pausedTitle: "विवाह संगीत", pausedSubtitle: "चलाने के लिए दबाएँ", playbackError: "गीत नहीं चल पाया। फिर से प्रयास करें।" },
   },
   en: {
     meta: { weddingTitle: "Wedding Invitation" },
@@ -460,6 +460,6 @@ export const translations: Record<Language, TranslationContent> = {
       craftedWith: "Crafted with",
       forLabel: "for",
     },
-    music: { playLabel: "Play music", pauseLabel: "Pause music", playingTitle: "Shehnai Melody", pausedTitle: "Wedding Music", playingSubtitle: "Auspicious tune", pausedSubtitle: "Tap to play" },
+    music: { playLabel: "Play music", pauseLabel: "Pause music", pausedTitle: "Wedding Music", pausedSubtitle: "Tap to play", playbackError: "Could not play the song. Try again." },
   },
 };
