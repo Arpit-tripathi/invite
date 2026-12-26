@@ -1,236 +1,107 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { weddingConfig } from "@/config/weddingData";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { formatLocalizedDate, formatLocalizedDayPeriod } from "@/i18n/translations";
+import { formatLocalizedDate } from "@/i18n/translations";
+import { TempleArch, Mandala, FallingPetals, Toran, Diya } from "@/components/TempleDecor";
 
 export default function HeroSection() {
   const { language, t } = useLanguage();
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const ambientY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
 
   return (
-    <section
-      ref={ref}
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-12"
-      style={{ background: "linear-gradient(180deg, #1a0a00 0%, #3C2415 40%, #6B2D3E 100%)" }}
-    >
-      {/* Parallax background */}
-      <motion.div className="absolute inset-0" style={{ y }}>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/70 z-10" />
+    <section ref={ref} id="hero" className="wedding-hero">
+      {/* decorative ambient layer — darkened so gold typography keeps full contrast */}
+      <motion.div className="absolute inset-0 z-0 pointer-events-none" style={{ y: ambientY }}>
+        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4B56A' stroke-width='0.6'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Cpath d='M40 10 L46 28 L64 28 L50 40 L56 58 L40 46 L24 58 L30 40 L16 28 L34 28 Z'/%3E%3C/g%3E%3C/svg%3E")`, backgroundSize: "80px 80px" }} />
+        <div className="absolute inset-0" style={{ background: "rgba(35, 12, 18, 0.55)" }} />
 
-        {/* Soft glow orbs */}
-        <div
-          className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-10 blur-3xl"
-          style={{ background: "radial-gradient(circle, #C9A84C 0%, transparent 70%)" }}
-        />
-        <div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full opacity-10 blur-3xl"
-          style={{ background: "radial-gradient(circle, #6B2D3E 0%, transparent 70%)" }}
-        />
-
-        {/* Floral SVG decorations */}
-        <FloralDecoration className="absolute top-10 left-10 w-32 h-32 opacity-20" rotate={0} />
-        <FloralDecoration className="absolute top-10 right-10 w-32 h-32 opacity-20" rotate={90} />
-        <FloralDecoration className="absolute bottom-10 left-10 w-32 h-32 opacity-20" rotate={270} />
-        <FloralDecoration className="absolute bottom-10 right-10 w-32 h-32 opacity-20" rotate={180} />
+        {/* balanced side mandalas */}
+        <div className="hidden sm:block absolute -left-28 top-1/3 opacity-[0.12] mandala-spin-slow">
+          <Mandala size={400} />
+        </div>
+        <div className="hidden sm:block absolute -right-28 top-1/3 opacity-[0.12] mandala-spin-slow" style={{ animationDirection: "reverse" }}>
+          <Mandala size={400} />
+        </div>
       </motion.div>
 
-      {/* Content */}
-      <motion.div
-        className="relative z-20 text-center px-6 max-w-4xl mx-auto"
-        style={{ opacity }}
-      >
-        <motion.p
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="font-sans text-[#C9A84C] uppercase tracking-[0.35em] text-xs sm:text-sm mb-6"
-        >
+      {/* top hanging toran — centered on the main axis */}
+      <div className="absolute top-0 left-0 right-0 z-[1] pointer-events-none opacity-60">
+        <Toran className="w-full h-[clamp(44px,6.5vh,70px)]" />
+      </div>
+
+      {/* Responsive temple arch background */}
+      <div className="wedding-arch-frame pointer-events-none">
+        <TempleArch viewWidth={760} className="opacity-80" />
+      </div>
+
+      <FallingPetals count={20} />
+
+      {/* single parent container for the entire invitation composition */}
+      <div className="wedding-hero-content">
+        <motion.p initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }}
+          className="font-hindi-serif hero-blessing">
+          {t.hero.blessingLine}
+        </motion.p>
+
+        <motion.p initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.28 }}
+          className="font-sans hero-eyebrow">
           {t.hero.togetherWithFamilies}
         </motion.p>
 
-        {/* Decorative border frame */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.3 }}
-          className="relative p-8 sm:p-10 mx-auto max-w-3xl"
-          style={{
-            border: "1px solid rgba(201,168,76,0.3)",
-            boxShadow: "0 0 60px rgba(201,168,76,0.08), inset 0 0 60px rgba(201,168,76,0.03)",
-          }}
-        >
-          {/* Corner ornaments */}
-          <CornerOrnament className="absolute -top-2 -left-2" rotate={0} />
-          <CornerOrnament className="absolute -top-2 -right-2" rotate={90} />
-          <CornerOrnament className="absolute -bottom-2 -left-2" rotate={270} />
-          <CornerOrnament className="absolute -bottom-2 -right-2" rotate={180} />
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.38 }}
+          className="font-serif hero-subtitle">
+          {t.hero.requestPleasure}
+        </motion.p>
 
-          {/* Groom Name (unchanged across languages) */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="font-couple-script leading-none mb-4"
-            style={{ fontSize: "clamp(3.5rem, 10vw, 7rem)", color: "#E8C97A" }}
-          >
+        {/* couple composition */}
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.9, delay: 0.48 }}
+          className="couple-names">
+          <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.6 }}
+            className="groom-name">
             {weddingConfig.groom.firstName}
           </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, scaleX: 0 }}
-            animate={{ opacity: 1, scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
-            className="flex items-center gap-4 justify-center mb-4"
-          >
-            <div className="flex-1 h-px bg-gradient-to-r from-transparent to-[#C9A84C]" />
-            <span className="font-sans text-[#C9A84C] text-sm uppercase tracking-widest">
-              {t.hero.ampersand}
-            </span>
-            <div className="flex-1 h-px bg-gradient-to-l from-transparent to-[#C9A84C]" />
-          </motion.div>
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.82 }}
+            className="couple-ampersand">
+            {t.hero.ampersand}
+          </motion.span>
 
-          {/* Bride Name (unchanged across languages) */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.7 }}
-            className="font-couple-script leading-none mb-8"
-            style={{ fontSize: "clamp(3.5rem, 10vw, 7rem)", color: "#E8C97A" }}
-          >
+          <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.72 }}
+            className="bride-name">
             {weddingConfig.bride.firstName}
           </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.1 }}
-            className="font-sans text-[#C9A84C] text-xs sm:text-sm uppercase tracking-[0.28em] mb-3"
-          >
-            {t.hero.requestPleasure}
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.3 }}
-            className="font-serif text-white/85 text-base sm:text-lg italic font-light mb-2"
-          >
-            {t.hero.weddingCelebration}
-          </motion.p>
-
-          {/* Date box */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.5 }}
-            className="mt-6"
-          >
-            <div className="inline-block px-8 py-3 border border-[#C9A84C]/40">
-              <p className="font-display text-[#E8C97A] text-lg tracking-widest">
-                {formatLocalizedDate(weddingConfig.weddingDate, language)}
-              </p>
-              <p className="font-sans text-[#C9A84C]/75 text-xs uppercase tracking-[0.25em] mt-1">
-                {formatLocalizedDayPeriod(weddingConfig.weddingDate, language)}
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.7 }}
-            className="font-sans text-[#C9A84C]/70 text-xs uppercase tracking-[0.3em] mt-4"
-          >
-            {weddingConfig.primaryVenue.name}, {weddingConfig.primaryVenue.city}
-          </motion.p>
         </motion.div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 2 }}
-          className="mt-12 flex flex-col items-center gap-2"
-        >
-          <span className="font-sans text-[#C9A84C]/60 text-xs uppercase tracking-[0.25em]">
-            {t.hero.scrollToExplore}
-          </span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-px h-10 bg-gradient-to-b from-[#C9A84C]/50 to-transparent"
-          />
-        </motion.div>
-      </motion.div>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.95 }}
+          className="font-display hero-ceremony">
+          {t.hero.weddingCelebration}
+        </motion.p>
 
-      {/* Floating petals */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
-        {[10, 20, 35, 50, 65, 80, 92].map((left, i) => (
-          <motion.div
-            key={i}
-            className="absolute text-[#C9A84C] text-sm opacity-30 select-none"
-            style={{ left: `${left}%`, bottom: "-5%" }}
-            animate={{
-              y: [0, -900],
-              x: [0, i % 2 === 0 ? 30 : -30],
-              rotate: [0, 360],
-              opacity: [0, 0.4, 0.3, 0],
-            }}
-            transition={{
-              duration: 10 + i * 1.5,
-              repeat: Infinity,
-              delay: i * 0.8,
-              ease: "linear",
-            }}
-          >
-            ✿
-          </motion.div>
-        ))}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1.05 }}
+          className="wedding-date-card">
+          <p className="font-sans hero-date-label">{t.hero.dateLabel}</p>
+          <p className="font-display hero-date-value">
+            {formatLocalizedDate(weddingConfig.weddingDate, language)}
+          </p>
+        </motion.div>
+
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.25 }}
+          className="hero-scroll-cue flex flex-col items-center gap-1">
+          <div className="hero-divider" aria-hidden="true">
+            <Diya size={30} />
+            <span />
+            <Diya size={30} />
+          </div>
+          <span className="font-sans text-[#D4B56A]/75 text-[9px] uppercase tracking-[0.3em]">{t.hero.scrollToExplore}</span>
+          <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity }}
+            className="w-px h-5 bg-gradient-to-b from-[#D4B56A]/70 to-transparent" />
+        </motion.div>
       </div>
     </section>
-  );
-}
-
-function FloralDecoration({ className, rotate }: { className: string; rotate: number }) {
-  return (
-    <motion.svg
-      viewBox="0 0 100 100"
-      className={className}
-      style={{ transform: `rotate(${rotate}deg)` }}
-      animate={{ rotate: [rotate, rotate + 5, rotate] }}
-      transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-    >
-      <g fill="none" stroke="#C9A84C" strokeWidth="0.5">
-        <circle cx="50" cy="50" r="40" />
-        <circle cx="50" cy="50" r="30" />
-        <path d="M50 10 Q60 30 50 50 Q40 30 50 10" />
-        <path d="M90 50 Q70 60 50 50 Q70 40 90 50" />
-        <path d="M50 90 Q40 70 50 50 Q60 70 50 90" />
-        <path d="M10 50 Q30 40 50 50 Q30 60 10 50" />
-        <path d="M22 22 Q40 36 50 50 Q36 40 22 22" />
-        <path d="M78 22 Q64 36 50 50 Q64 40 78 22" />
-        <circle cx="50" cy="50" r="5" />
-      </g>
-    </motion.svg>
-  );
-}
-
-function CornerOrnament({ className, rotate }: { className: string; rotate: number }) {
-  return (
-    <svg
-      viewBox="0 0 30 30"
-      className={`w-6 h-6 ${className}`}
-      style={{ transform: `rotate(${rotate}deg)` }}
-    >
-      <path d="M2 2 L12 2 L2 12" fill="none" stroke="#C9A84C" strokeWidth="1" />
-      <circle cx="2" cy="2" r="1.5" fill="#C9A84C" />
-    </svg>
   );
 }

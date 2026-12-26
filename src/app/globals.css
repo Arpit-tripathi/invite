@@ -1,202 +1,407 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
-  /* ── Color Palette ── */
-  --color-ivory: #FAF7F2;
-  --color-champagne: #F5E6C8;
-  --color-gold: #C9A84C;
-  --color-gold-light: #E8C97A;
-  --color-gold-dark: #9B7A2F;
-  --color-blush: #F2D0CB;
-  --color-blush-dark: #D4968C;
-  --color-burgundy: #6B2D3E;
-  --color-burgundy-light: #8B4A58;
-  --color-warm-brown: #3C2415;
-  --color-warm-gray: #9C8E82;
+  --color-ivory: #FFF8ED;
+  --color-sandstone: #D9B98C;
+  --color-gold: #C49A45;
+  --color-gold-light: #E7C97A;
+  --color-gold-dark: #8C6424;
+  --color-maroon: #641E2B;
+  --color-maroon-light: #7D2D3B;
+  --color-vermilion: #B84932;
+  --color-blush: #EBD4CA;
+  --color-sage: #7C866B;
+  --color-ink: #3A261A;
 
-  /* ── Fonts ── */
-  --font-serif: 'Playfair Display', 'Cormorant Garamond', 'Noto Serif Devanagari', Georgia, serif;
-  --font-display: 'Cinzel Decorative', 'Noto Serif Devanagari', serif;
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', 'Noto Serif Devanagari', Georgia, serif;
+  --font-display: 'Cinzel', 'Noto Serif Devanagari', serif;
   --font-script: 'Great Vibes', 'Noto Serif Devanagari', cursive;
   --font-sans: 'Lato', 'Noto Sans Devanagari', system-ui, sans-serif;
-  --font-hindi: 'Noto Sans Devanagari', 'Lato', system-ui, sans-serif;
-  --font-hindi-serif: 'Noto Serif Devanagari', 'Playfair Display', Georgia, serif;
+  --font-hindi: 'Noto Sans Devanagari', 'Mukta', system-ui, sans-serif;
+  --font-hindi-serif: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
 
-  /* ── Animations ── */
-  --animate-float-petal: floatPetal 12s linear infinite;
-  --animate-sway: sway 6s ease-in-out infinite;
-  --animate-shimmer: shimmer 3s linear infinite;
-  --animate-gentle-pulse: gentlePulse 3s ease-in-out infinite;
+  --animate-float-petal: floatPetal 14s linear infinite;
+  --animate-sway: sway 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 4s linear infinite;
+  --animate-gentle-pulse: gentlePulse 3.5s ease-in-out infinite;
+  --animate-diya: diyaFlicker 2.4s ease-in-out infinite;
 }
 
-/* ─── CSS Custom Properties (also needed for JS usage) ──── */
 :root {
-  --ivory: #FAF7F2;
-  --champagne: #F5E6C8;
-  --gold: #C9A84C;
-  --gold-light: #E8C97A;
-  --gold-dark: #9B7A2F;
-  --blush: #F2D0CB;
-  --blush-dark: #D4968C;
-  --burgundy: #6B2D3E;
-  --burgundy-light: #8B4A58;
-  --warm-brown: #3C2415;
-  --warm-gray: #9C8E82;
+  --ivory: #FFF8ED;
+  --sandstone: #D9B98C;
+  --gold: #C49A45;
+  --gold-light: #E7C97A;
+  --gold-dark: #8C6424;
+  --maroon: #641E2B;
+  --vermilion: #B84932;
+  --blush: #EBD4CA;
+  --sage: #7C866B;
+  --ink: #3A261A;
 }
 
-/* ─── Base Styles ────────────────────────────────────────── */
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-}
-
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
 body {
   font-family: 'Lato', 'Noto Sans Devanagari', system-ui, sans-serif;
-  background-color: #FAF7F2;
-  color: #3C2415;
+  background-color: #FFF8ED;
+  color: #3A261A;
   overflow-x: hidden;
 }
 
-/* ─── Font Utilities ─────────────────────────────────────── */
-.font-serif {
-  font-family: 'Playfair Display', 'Cormorant Garamond', 'Noto Serif Devanagari', Georgia, serif;
-}
-.font-display {
-  font-family: 'Cinzel Decorative', 'Noto Serif Devanagari', serif;
-}
-.font-script {
-  font-family: 'Great Vibes', 'Noto Serif Devanagari', cursive;
-}
-.font-couple-script {
-  font-family: 'Great Vibes', 'Playfair Display', cursive;
-}
-.font-sans {
-  font-family: 'Lato', 'Noto Sans Devanagari', system-ui, sans-serif;
-}
-.font-hindi {
-  font-family: 'Noto Sans Devanagari', 'Lato', system-ui, sans-serif;
-}
-.font-hindi-serif {
-  font-family: 'Noto Serif Devanagari', 'Playfair Display', serif;
-}
+.font-serif { font-family: 'Cormorant Garamond', 'Playfair Display', 'Noto Serif Devanagari', Georgia, serif; }
+.font-display { font-family: 'Cinzel', 'Noto Serif Devanagari', serif; }
+.font-script { font-family: 'Great Vibes', 'Noto Serif Devanagari', cursive; }
+.font-couple-script { font-family: 'Great Vibes', 'Cormorant Garamond', cursive; }
+.font-sans { font-family: 'Lato', 'Noto Sans Devanagari', system-ui, sans-serif; }
+.font-hindi { font-family: 'Noto Sans Devanagari', 'Mukta', system-ui, sans-serif; }
+.font-hindi-serif { font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif; }
 
-/* ─── Devanagari Typography Refinement when Hindi active ─── */
-html[data-lang="hi"] body {
-  font-family: 'Noto Sans Devanagari', 'Lato', system-ui, sans-serif;
-}
+html[data-lang="hi"] body { font-family: 'Noto Sans Devanagari', 'Mukta', system-ui, sans-serif; }
+html[data-lang="hi"] .font-sans { font-family: 'Noto Sans Devanagari', 'Mukta', system-ui, sans-serif; letter-spacing: 0.01em; }
+html[data-lang="hi"] .font-serif, html[data-lang="hi"] .font-display { font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif; }
+html[data-lang="hi"] .font-script { font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif; font-weight: 600; line-height: 1.3; }
+html[data-lang="hi"] .font-couple-script { font-family: 'Great Vibes', 'Cormorant Garamond', cursive; font-weight: 400; }
 
-html[data-lang="hi"] .font-sans {
-  font-family: 'Noto Sans Devanagari', 'Lato', system-ui, sans-serif;
-  letter-spacing: 0.02em;
-}
-
-html[data-lang="hi"] .font-serif,
-html[data-lang="hi"] .font-display {
-  font-family: 'Noto Serif Devanagari', 'Playfair Display', Georgia, serif;
-}
-
-html[data-lang="hi"] .font-script {
-  font-family: 'Noto Serif Devanagari', 'Great Vibes', Georgia, serif;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-html[data-lang="hi"] .font-couple-script {
-  font-family: 'Great Vibes', 'Playfair Display', cursive;
-  font-weight: 400;
-}
-
-/* ─── Gold Gradient Text ─────────────────────────────────── */
 .text-gradient-gold {
-  background: linear-gradient(135deg, #C9A84C 0%, #E8C97A 40%, #C9A84C 60%, #9B7A2F 100%);
+  background: linear-gradient(135deg, #8C6424 0%, #E7C97A 35%, #C49A45 60%, #8C6424 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* ─── Decorative Divider ─────────────────────────────────── */
-.ornament-divider {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  color: #C9A84C;
+.ornament-divider { display: flex; align-items: center; gap: 1rem; color: #C49A45; }
+.ornament-divider::before, .ornament-divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(to right, transparent, #C49A45, transparent);
 }
 
-.ornament-divider::before,
-.ornament-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(to right, transparent, #C9A84C, transparent);
-}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #FFF8ED; }
+::-webkit-scrollbar-thumb { background: #C49A45; border-radius: 3px; }
 
-/* ─── Custom Scrollbar ───────────────────────────────────── */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: #FAF7F2; }
-::-webkit-scrollbar-thumb {
-  background: #C9A84C;
-  border-radius: 2px;
-}
-
-/* ─── Card hover ─────────────────────────────────────────── */
 .card-luxury {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative; overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
+.card-luxury:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(100, 30, 43, 0.12); }
 
-.card-luxury:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 60px rgba(201, 168, 76, 0.2);
-}
-
-/* ─── Gold Button ────────────────────────────────────────── */
 .btn-gold {
-  background: linear-gradient(135deg, #C9A84C, #E8C97A, #C9A84C);
+  background: linear-gradient(135deg, #C49A45, #E7C97A, #C49A45);
   background-size: 200% 200%;
   transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
   background-position: 0% 50%;
 }
+.btn-gold:hover { background-position: 100% 50%; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(196, 154, 69, 0.35); }
 
-.btn-gold:hover {
-  background-position: 100% 50%;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(201, 168, 76, 0.4);
+.countdown-digit { font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif; font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
+
+/* Shared invitation composition: one central vertical axis */
+.wedding-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  position: relative;
+}
+.wedding-content > * {
+  text-align: center;
+  margin-inline: auto;
+}
+/* Dedicated hero invitation composition — one shared central vertical axis */
+.wedding-hero {
+  --wedding-bg: #2B1016;
+  --wedding-bg-secondary: #35141C;
+  --wedding-maroon: #451C25;
+  --wedding-gold: #D4B56A;
+  --wedding-light-gold: #F1DDA7;
+  --wedding-text: #F8E8C5;
+  /* Parent-driven proportions for the tall temple entrance */
+  --arch-aspect: 0.8444; /* 760 / 900 */
+  --arch-avail: calc(100svh - 6.25rem); /* clears the fixed navigation while giving the arch breathing room */
+  --arch-w: min(64vw, 820px, calc(var(--arch-avail) * var(--arch-aspect)));
+  --arch-inner: calc(var(--arch-w) * 0.78); /* opening between the inner pillars */
+  --arch-safe: calc(var(--arch-w) * 0.71); /* scalloped inner boundary for text */
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(115, 65, 48, 0.20) 0%,
+      rgba(53, 20, 28, 0.75) 55%,
+      rgba(35, 12, 18, 0.98) 100%
+    ),
+    #2B1016;
+  padding-block: 5rem 0.75rem;
+}
+.wedding-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: inset 0 0 180px rgba(18, 5, 9, 0.85), inset 0 0 60px rgba(18, 5, 9, 0.5);
 }
 
-.countdown-digit {
-  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
-  font-weight: 300;
-  letter-spacing: -0.02em;
+
+.wedding-arch-frame {
+  position: absolute;
+  z-index: 1;
+  width: var(--arch-w);
+  aspect-ratio: var(--arch-aspect);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.wedding-arch-frame svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wedding-hero-content {
+  position: absolute;
+  z-index: 2;
+
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+
+  width: min(90vw, 860px);
+  max-height: 88%;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  gap: clamp(3px, 0.6vh, 8px);
+  padding: 6px 0;
+
+  box-sizing: border-box;
+}
+
+.wedding-hero-content > * {
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  flex-shrink: 0;
+}
+.wedding-hero-content p,
+.wedding-hero-content h1,
+.wedding-hero-content span {
+  text-shadow: 0 2px 18px rgba(18, 5, 9, 0.7);
+}
+.hero-blessing {
+  color: var(--wedding-light-gold);
+  font-size: clamp(1rem, 2.4vh, 1.45rem);
+  letter-spacing: 0.04em;
+}
+.hero-eyebrow {
+  color: var(--wedding-text);
+  font-size: clamp(0.6rem, 1.5vh, 0.78rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+.hero-subtitle {
+  max-width: min(430px, 82%);
+  color: var(--wedding-text);
+  font-size: clamp(0.75rem, 1.9vh, 1.05rem);
+  font-style: italic;
+  line-height: 1.45;
+}
+.couple-names {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  gap: clamp(0.1rem, 0.5vh, 0.4rem);
+}
+.couple-names::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(440px, var(--arch-safe));
+  height: min(300px, 44vh);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(212, 181, 106, 0.14) 0%, rgba(212, 181, 106, 0.04) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+.couple-names > * {
+  position: relative;
+  z-index: 1;
+}
+.groom-name,
+.bride-name {
+  display: block;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+  color: var(--wedding-light-gold);
+  font-size: clamp(2.09rem, min(7.6vw, 9.5vh), 4.75rem);
+  font-weight: 400;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+.couple-ampersand {
+  display: block;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  color: var(--wedding-gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.6rem, 4vh, 2.4rem);
   line-height: 1;
 }
+.hero-ceremony {
+  color: var(--wedding-gold);
+  font-size: clamp(0.6rem, 1.5vh, 0.8rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.wedding-date-card {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  margin-inline: auto;
+  box-sizing: border-box;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.wedding-date-card p {
+  
+   width: 100%;
+  text-align: center;
+  font-size: clamp(10px, 0.85vw, 12px);
+  line-height: 1.3;
+}
+.hero-date-label {
+  color: var(--wedding-gold);
+  font-size: clamp(0.5rem, 1.05vh, 0.62rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+.hero-date-value {
+  color: var(--wedding-light-gold);
+  font-size: clamp(0.9rem, 2.3vh, 1.2rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hero-scroll-cue {
+  margin-top: clamp(0.15rem, 0.6vh, 0.5rem);
+}
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  height: 22px;
+}
+.hero-divider > span {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--wedding-gold), transparent);
+}
 
-/* ─── Keyframes ──────────────────────────────────────────── */
+/* Mobile */
+@media (max-width: 768px) {
+  .wedding-hero {
+    --arch-w: min(94vw, calc(var(--arch-avail) * var(--arch-aspect)));
+  }
+
+  .wedding-arch-frame {
+    width: var(--arch-w);
+  }
+
+  .wedding-hero-content {
+    top: 55.5%;
+    width: 94vw;
+    max-height: 88%;
+    gap: 7px;
+  }
+
+  .wedding-date-card {
+    width: fit-content;
+    max-width: 100%;
+    padding: 0;
+  }
+
+
+
+  /* .wedding-hero-content { gap: clamp(0.2rem, 0.6vh, 0.45rem); } */
+  .hero-blessing { font-size: 0.88rem; letter-spacing: 0.02em; }
+  .hero-eyebrow { font-size: 0.56rem; letter-spacing: 0.18em; }
+  .hero-subtitle { font-size: 0.68rem; max-width: 82%; }
+  .groom-name, .bride-name { font-size: clamp(1.9rem, 8.55vw, 2.47rem); }
+  .couple-ampersand { font-size: 1.5rem; }
+  .hero-ceremony { font-size: 0.56rem; letter-spacing: 0.1em; }
+  /* .wedding-date-card { padding: 0.5rem 0.6rem; } */
+  .hero-date-value { font-size: 0.85rem; letter-spacing: 0.12em; }
+}
+
+.temple-arch {
+  background: radial-gradient(ellipse 90% 100% at 50% 100%, rgba(196,154,69,0.08) 0%, transparent 70%);
+}
+.mandala-spin-slow { animation: mandalaSpin 60s linear infinite; transform-origin: center; }
+.diya-glow { filter: drop-shadow(0 0 8px rgba(231, 201, 122, 0.7)); }
+
 @keyframes floatPetal {
-  0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
-  50% { opacity: 0.4; }
-  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.35; }
+  100% { transform: translateY(-110vh) rotate(260deg) translateX(40px); opacity: 0; }
+}
+@keyframes sway { 0%,100%{ transform: translateX(0px) rotate(0deg);} 25%{ transform: translateX(6px) rotate(1.5deg);} 75%{ transform: translateX(-6px) rotate(-1.5deg);} }
+@keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+@keyframes gentlePulse { 0%,100% { opacity: 1; transform: scale(1);} 50% { opacity: 0.85; transform: scale(1.015);} }
+@keyframes diyaFlicker {
+  0%,100% { transform: scaleY(1) scaleX(1); opacity: 0.9; }
+  25% { transform: scaleY(1.08) scaleX(0.95); opacity: 1; }
+  50% { transform: scaleY(0.94) scaleX(1.04); opacity: 0.85; }
+  75% { transform: scaleY(1.05) scaleX(0.97); opacity: 0.95; }
+}
+@keyframes mandalaSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes petalDrift {
+  0% { transform: translateY(-10%) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.75; }
+  100% { transform: translateY(110vh) translateX(60px) rotate(220deg); opacity: 0; }
 }
 
-@keyframes sway {
-  0%, 100% { transform: translateX(0px) rotate(0deg); }
-  25% { transform: translateX(8px) rotate(2deg); }
-  75% { transform: translateX(-8px) rotate(-2deg); }
+::selection { background-color: rgba(196, 154, 69, 0.22); color: #3A261A; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-@keyframes gentlePulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.02); }
-}
-
-/* ─── Selection ──────────────────────────────────────────── */
-::selection {
-  background-color: rgba(201, 168, 76, 0.2);
-  color: #3C2415;
-}

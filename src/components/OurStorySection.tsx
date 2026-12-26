@@ -40,7 +40,7 @@ export default function OurStorySection() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-20"
+          className="wedding-content text-center mb-20"
         >
           <p className="font-sans text-[#C9A84C] uppercase tracking-[0.35em] text-xs mb-4">
             {t.story.eyebrow}
