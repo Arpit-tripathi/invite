@@ -28,7 +28,7 @@ export default function VenueSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
           <motion.div initial={{ opacity: 0, x: -40 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.9, delay: 0.2 }}>
             <div className="p-8 sm:p-10 h-full rounded-sm" style={{ background: "rgba(255,248,237,0.05)", border: "1px solid rgba(231,201,122,0.25)", backdropFilter: "blur(8px)" }}>
-              <p className="font-sans text-[#E7C97A]/75 uppercase tracking-[0.25em] text-[10px] mb-2">{t.venue.venueLabel}</p>
+              <p className="font-sans text-[#E7C97A]/75 uppercase tracking-[0.25em] text-[10px] mb-2">Reception</p>
               <h3 className="font-serif text-white text-3xl font-light mb-1">{weddingConfig.primaryVenue.name}</h3>
               <p className="font-couple-script text-[#E7C97A] text-2xl mb-8">{weddingConfig.primaryVenue.city}, {weddingConfig.primaryVenue.state}</p>
 
