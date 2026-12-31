@@ -59,9 +59,9 @@ export const weddingConfig = {
     {
       id: "haldi" as const,
       emoji: "🌼",
-      isoDate: "2027-01-22T10:00:00+05:30",
+      isoDate: "2027-01-20T10:00:00+05:30",
       venue: "Tripathi Residence",
-      address: "100, Shyampark Sahibabad, Gzb, Uttar Pradesh",
+      address: "100, Shyam park Sahibabad, Gzb, Uttar Pradesh",
       icon: "sun",
     },
     {
@@ -69,7 +69,7 @@ export const weddingConfig = {
       emoji: "🌿",
       isoDate: "2027-01-22T20:00:00+05:30",
       venue: "Tripathi Residence",
-      address: "100, Shyampark Sahibabad, Gzb, Uttar Pradesh",
+      address: "100, Shyam park Sahibabad, Gzb, Uttar Pradesh",
       icon: "leaf",
     },
     {
@@ -93,7 +93,7 @@ export const weddingConfig = {
       emoji: "🥂",
       isoDate: "2027-01-25T19:30:00+05:30",
       venue: "Royal Orchid Banquet ",
-      address: "98, Grand Trunk Rd A Block Shyampark ext, Sahibabad, Ghaziabad, Uttar Pradesh 201005",
+      address: "98, Grand Trunk Rd A Block Shyam park ext, Sahibabad, Ghaziabad, Uttar Pradesh 201005",
       icon: "champagne",
     },
   ],
@@ -101,11 +101,11 @@ export const weddingConfig = {
   // ── Primary Venue ────────────────────────────────────────────
   primaryVenue: {
     name: "Royal Orchid Banquet",
-    address: "98, Grand Trunk Rd A Block Shyampark ext, Sahibabad, Ghaziabad, Uttar Pradesh 201005",
+    address: "98, Grand Trunk Rd A Block Shyam park ext, Sahibabad, Ghaziabad, Uttar Pradesh 201005",
     city: "Sahibabad",
     state: "Uttar Pradesh",
     pincode: "201005",
-    fullAddress: "98, Grand Trunk Rd A Block Shyampark ext, Sahibabad, Ghaziabad, Uttar Pradesh 201005",
+    fullAddress: "98, Grand Trunk Rd A Block Shyam park ext, Sahibabad, Ghaziabad, Uttar Pradesh 201005",
     googleMapsUrl:
       "https://www.google.com/maps/place/royal+orchid+banquet+shyam+park/data=!4m2!3m1!1s0x390cfa8604dc8d0b:0x658bf7d0c228cb7f?sa=X&ved=1t:242&ictx=111",
    googleMapsEmbed:
